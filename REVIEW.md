@@ -1,5 +1,19 @@
 # Visitor-focused review — updated October 27, 2026
 
+## November 10, 2026 — Pinnacles and Channel Islands
+
+Author assessment against the active Rubric 3, not an independent grade. The map connections, trip presets and boat-time calculations pass automated checks; phone-sized browser previews were inspected. Neither map is a substitute for the NPS map, current cave access, sailing schedules, or reservations.
+
+| Criterion | Pinnacles | Channel Islands | Reason |
+|---|---:|---:|---|
+| Find things quickly | 4/5 | 4/5 | Search, filters, symbols, and selected names are available; the maps cover a selected set of places. |
+| Choose a realistic visit | 4/5 | 3/5 | Visit times, effort and three routes are provided. Pinnacles uses an estimated outside drive. Island trips include estimated boat time, but cannot verify a real sailing schedule. |
+| Trust and learn | 4/5 | 4/5 | NPS links, dated source checks, and optional recommendations and facts are included. Road and island layouts are simplified and conditions can change. |
+| Comfortable and appealing | 5/5 | 5/5 | Shared mobile controls, keyboard support, search, and More information are retained. |
+| **Total** | **17/20** | **16/20** | Self-assessment; required checks still apply. |
+
+Honest limitations: Pinnacles does not diagram every cross-park hiking connection and needs a current cave-status check. Channel Islands covers only eastern Santa Cruz Island and does not verify actual boat times or ticket availability. Recheck the linked NPS and operator information before a visit.
+
 ## Current review against Rubric 3
 
 This section supersedes the historical scores below. These are author self-assessments, not independent grades or evidence from a visitor study. The rubric has not been changed to increase the score.

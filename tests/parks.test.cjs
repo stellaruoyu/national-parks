@@ -6,6 +6,7 @@ const context = vm.createContext({});
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../new-parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../sierra-parks.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../coast-parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../place-details.js'), 'utf8'), context);
 const parks = context.PARKS;
 const planning = require('../planning.js');
@@ -34,7 +35,7 @@ for (const [key, park] of Object.entries(parks)) {
     for (const [a, b, minutes, type] of park.edges) {
       assert.ok(nodes.has(a) && nodes.has(b), `unknown road endpoint: ${a}, ${b}`);
       assert.ok(Number.isFinite(minutes) && minutes >= 0, 'invalid travel estimate');
-      assert.ok(['road', 'rough', 'trail','shuttle'].includes(type), 'unknown access type');
+      assert.ok(['road', 'rough', 'trail','shuttle','boat'].includes(type), 'unknown access type');
     }
   });
   test(`${key}: suggested trips contain valid, reachable stops and return to access`, () => {
@@ -114,12 +115,12 @@ test('All area shortcuts stay on the connected map and all places link to a sour
   }
 });
 
-test('Six parks are registered and navigation is generated from the same catalog',()=>{
-  assert.equal(Object.keys(parks).length,6);
-  for(const id of ['joshua-tree','death-valley','petrified-forest','yosemite','sequoia','kings-canyon'])assert.ok(parks[id]);
+test('Eight parks are registered and navigation is generated from the same catalog',()=>{
+  assert.equal(Object.keys(parks).length,8);
+  for(const id of ['joshua-tree','death-valley','petrified-forest','yosemite','sequoia','kings-canyon','pinnacles','channel-islands'])assert.ok(parks[id]);
 });
 test('Every park provides a sourced nearby town in City, State order',()=>{
-  const expected={'joshua-tree':'Joshua Tree, California','death-valley':'Death Valley Junction, California','petrified-forest':'Holbrook, Arizona',yosemite:'El Portal, California',sequoia:'Three Rivers, California','kings-canyon':'Dunlap, California'};
+  const expected={'joshua-tree':'Joshua Tree, California','death-valley':'Death Valley Junction, California','petrified-forest':'Holbrook, Arizona',yosemite:'El Portal, California',sequoia:'Three Rivers, California','kings-canyon':'Dunlap, California',pinnacles:'Soledad, California','channel-islands':'Ventura, California'};
   for(const [id,park] of Object.entries(parks)){
     assert.equal(`${park.location.city}, ${park.location.state}`,expected[id]);
     assert.match(park.location.source,/^https:\/\/www\.nps\.gov\//);
@@ -163,9 +164,19 @@ test('Rubric 3: every place in all six parks has advice and a linked fact',()=>{
     assert.ok(p.more.skip.length>20,`missing skip reason: ${p.id}`);
     assert.ok(p.more.fact.length>20,`missing fact: ${p.id}`);
     assert.match(p.more.source,/^https:\/\/www\.nps\.gov\//);
-    assert.equal(p.more.checked,'October 27, 2026');
+    assert.equal(p.more.checked,park.checked);
     if(['closed','uncertain'].includes(p.status))assert.match(p.more.skip,/closed|unconfirmed/);
   }
+});
+test('Pinnacles east and west driving uses the outside connection, never a through-road',()=>{
+  const park=parks.pinnacles,route=planning.path(park,'east','west');
+  assert.ok(route.edges.some(i=>park.edges[i].includes('outside')));
+  const withoutOutside={...park,edges:park.edges.filter(([a,b])=>a!=='outside'&&b!=='outside')};
+  assert.equal(planning.path(withoutOutside,'east','west'),null);
+});
+test('Channel Islands counts the round-trip boat separately from driving',()=>{
+  const result=planning.estimate(parks['channel-islands'],['harbor','scorpion','harbor'],45);
+  assert.equal(result.boat,120);assert.equal(result.drive,0);assert.ok(result.high>=120+result.visit+45);
 });
 test('Sequoia: Congress Trail includes Sherman approach once; closed cave road is not routed',()=>{
   const park=parks.sequoia;
