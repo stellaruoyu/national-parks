@@ -17,7 +17,7 @@ Then open `http://127.0.0.1:8766/`. Direct park links use `national-park-maps.ht
 - Each park title has a sourced **City, State** line identifying a nearby entrance town, not claiming that the entire park lies inside that town. Labels use Joshua Tree, California; Death Valley Junction, California; Holbrook, Arizona; and El Portal, California. Town references were checked against the linked NPS directions/regional pages on October 24, 2026; this does not refresh older road-condition snapshots.
 - One connected planning network per park: 30 Joshua Tree places, 24 Death Valley places, 20 Petrified Forest places, 33 Yosemite places, 19 Sequoia places, 19 Kings Canyon places, 11 Pinnacles places, and 8 Channel Islands places.
 - All 164 places have an initially collapsed **More information** button revealing who should visit, reasons to consider skipping, and an NPS-linked fact. Touch and keyboard activation change it to **Less information**; access and safety notes remain visible in cards, selected-place details, and planned stops.
-- Pinnacles shows the outside drive via King City between its east and west entrances; there is no road across the park. Channel Islands focuses on the Ventura–Scorpion Anchorage–eastern Santa Cruz Island trip. Its boat crossing has a distinct map style and a separately counted allowance; actual sailings and return times must be booked and checked.
+- Pinnacles shows the outside drive via King City between its east and west entrances; there is no road across the park. A cross-park hiking connection is shown for context and is not used to calculate driving trips. Channel Islands focuses on the Ventura–Scorpion Anchorage–eastern Santa Cruz Island trip. Visitors can compare their estimated island time with boat times they enter; actual sailings and return times must be booked and checked.
 - Sequoia and Kings Canyon have reciprocal links identifying their shared Generals Highway connection through national forest. Each map has three suggested trips. Sequoia focuses on the main foothills–Giant Forest–Lodgepole corridor; Mineral King is explicitly separate. Kings Canyon includes the seasonal road to Cedar Grove and Roads End, with no invented road across the Sierra.
 - Roads, unpaved access, and walking connections have distinct line styles. Black Rock and Indian Cove connect through the outside highway; Artist’s Drive runs in the correct one-way direction.
 - Category symbols on every marker, search, quick entrance/campground filters, collision-aware labels, area zoom shortcuts, and a place list. Busy markers spread apart with leader lines to their map positions so phone tap targets do not overlap.
@@ -39,7 +39,7 @@ Run the data/connectivity checks with Node.js:
 node --test tests/parks.test.cjs
 ```
 
-Sources and condition notes were reviewed October 27, 2026. Source pages may have earlier update dates; these are static snapshots, not live status. Known closures are visible in the place cards and cannot be newly added to a plan. Older saved plans containing an unavailable stop are flagged. NPS conditions can change. Use current NPS information and official maps for navigation and campsite availability.
+The original six parks' sources and condition notes were reviewed October 27, 2026; Pinnacles and Channel Islands were reviewed November 10, 2026. Source pages may have earlier update dates; these are static snapshots, not live status. Known closures are visible in the place cards and cannot be newly added to a plan. Older saved plans containing an unavailable stop are flagged. NPS conditions can change. Use current NPS information and official maps for navigation and campsite availability.
 
 ## Honest limitations
 
@@ -49,6 +49,8 @@ Sources and condition notes were reviewed October 27, 2026. Source pages may hav
 - Yosemite: seasonal roads, parking queues, and shuttle availability can change the plan substantially. The static map cannot replace a same-day conditions check.
 - Sequoia: the main corridor map omits Mineral King; it is not a complete map of every district. Mountain road delays can exceed the planning buffer.
 - Kings Canyon: Cedar Grove is a long seasonal out-and-back. An open road does not mean visitor services or campgrounds are open; check the dated notes.
+- Pinnacles: the map shows a cross-park trail for context but does not calculate a hiking itinerary along it; check current cave conditions.
+- Channel Islands: the map covers eastern Santa Cruz Island. The boat-time check uses visitor-entered times and cannot confirm tickets or sea conditions.
 - Small phone overviews use numbered symbols rather than squeezing in every full label. Tap a symbol to see its full name inside the map; the number list remains an optional alternative. Fine leader lines preserve each place's map position.
 
 See `REVIEW.md` for the rubric assessment and verification record.

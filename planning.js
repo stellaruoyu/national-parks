@@ -6,6 +6,7 @@
     const graph={};
     park.edges.forEach(([a,b,minutes,type],i)=>{
       if(park.closedEdges?.some(([x,y])=>x===a&&y===b||x===b&&y===a))return;
+      if(park.visualOnlyEdges?.some(([x,y])=>x===a&&y===b||x===b&&y===a))return;
       (graph[a]??=[]).push({to:b,minutes,type,i});
       if(!park.oneWay?.some(([x,y])=>x===a&&y===b))(graph[b]??=[]).push({to:a,minutes,type,i});
     });
@@ -38,5 +39,14 @@
     const boatHigh=Math.ceil(boat*1.3/5)*5;
     return {legs,drive,driveLow,driveHigh,shuttle,shuttleHigh,boat,boatHigh,visit,implicit,unavailable,low:driveLow+visit+shuttle+boat+(stops.length?breaks:0),high:driveHigh+stopHigh+shuttleHigh+boatHigh+(stops.length?breaks:0)};
   }
-  return {path,estimate};
+  function boatWindow(result,out,back){
+    if(!out||!back)return {status:'missing'};
+    const toMinutes=s=>{if(!/^\d{2}:\d{2}$/.test(s))return NaN;const [h,m]=s.split(':').map(Number);return h<24&&m<60?h*60+m:NaN;};
+    const elapsed=toMinutes(back)-toMinutes(out);
+    if(!Number.isFinite(elapsed)||elapsed<=0)return {status:'invalid'};
+    if(result.boat!==120||result.unavailable)return {status:'unsupported'};
+    const available=elapsed-Math.ceil(result.boatHigh/2),needed=result.high-result.boatHigh;
+    return {status:available<needed?'over':'fits',available,needed};
+  }
+  return {path,estimate,boatWindow};
 });

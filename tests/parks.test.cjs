@@ -173,10 +173,22 @@ test('Pinnacles east and west driving uses the outside connection, never a throu
   assert.ok(route.edges.some(i=>park.edges[i].includes('outside')));
   const withoutOutside={...park,edges:park.edges.filter(([a,b])=>a!=='outside'&&b!=='outside')};
   assert.equal(planning.path(withoutOutside,'east','west'),null);
+  assert.ok(park.visualOnlyEdges.some(([a,b])=>a==='chaparral'&&b==='high'));
+  assert.equal(planning.path(park,'chaparral','high').edges.some(i=>park.edges[i][0]==='chaparral'&&park.edges[i][1]==='high'),false);
 });
 test('Channel Islands counts the round-trip boat separately from driving',()=>{
   const result=planning.estimate(parks['channel-islands'],['harbor','scorpion','harbor'],45);
   assert.equal(result.boat,120);assert.equal(result.drive,0);assert.ok(result.high>=120+result.visit+45);
+});
+test('Boat times reject an insufficient or overnight window and accept a long enough day',()=>{
+  const park=parks['channel-islands'],result=planning.estimate(park,park.presets[0].stops,45);
+  assert.equal(planning.boatWindow(result,'09:00','12:00').status,'over');
+  assert.equal(planning.boatWindow(result,'09:00','17:00').status,'fits');
+  assert.equal(planning.boatWindow(result,'09:00','08:00').status,'invalid');
+  assert.equal(planning.boatWindow(result,'','17:00').status,'missing');
+});
+test('The Channel Islands campground link points to a real NPS page',()=>{
+  assert.equal(parks['channel-islands'].sources.camping,'https://www.nps.gov/chis/planyourvisit/camping.htm');
 });
 test('Sequoia: Congress Trail includes Sherman approach once; closed cave road is not routed',()=>{
   const park=parks.sequoia;
