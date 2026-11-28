@@ -1,10 +1,10 @@
 # Park Days — National Park Maps
 
-Connected Joshua Tree, Death Valley, Petrified Forest, Yosemite, Sequoia, Kings Canyon, Pinnacles, and Channel Islands planning maps for first-time visitors choosing a day trip at home and checking stops on a phone.
+Connected planning maps for 13 national parks, including Zion, Bryce Canyon, Arches, Canyonlands, and Capitol Reef, for first-time visitors choosing a day trip at home and checking stops on a phone.
 
 ## Open the maps
 
-Open `national-park-maps.html` in a browser, with `maps.css`, `parks.js`, `new-parks.js`, `sierra-parks.js`, `coast-parks.js`, `place-details.js`, `planning.js`, and `maps.js` in the same folder. No build or package installation is needed. For a local web preview:
+Open `national-park-maps.html` in a browser, with `maps.css`, `parks.js`, `new-parks.js`, `sierra-parks.js`, `coast-parks.js`, `utah-parks.js`, `place-details.js`, `planning.js`, and `maps.js` in the same folder. No build or package installation is needed. For a local web preview:
 
 ```sh
 python -m http.server 8766 --bind 127.0.0.1
@@ -18,6 +18,7 @@ Then open `http://127.0.0.1:8766/`. Direct park links use `national-park-maps.ht
 - One connected planning network per park: 30 Joshua Tree places, 24 Death Valley places, 20 Petrified Forest places, 33 Yosemite places, 19 Sequoia places, 19 Kings Canyon places, 11 Pinnacles places, and 8 Channel Islands places.
 - All 164 places have an initially collapsed **More information** button revealing who should visit, reasons to consider skipping, and an NPS-linked fact. Touch and keyboard activation change it to **Less information**; access and safety notes remain visible in cards, selected-place details, and planned stops.
 - Pinnacles shows the outside drive via King City between its east and west entrances; there is no road across the park. A cross-park hiking connection is shown for context and is not used to calculate driving trips. Channel Islands focuses on the Ventura–Scorpion Anchorage–eastern Santa Cruz Island trip. Visitors can compare their estimated island time with boat times they enter; actual sailings and return times must be booked and checked.
+- Five Utah maps add Zion Canyon, Bryce Canyon, Arches, Canyonlands' Island in the Sky, and Capitol Reef's Fruita area. Zion's seasonal canyon shuttle is distinct from driving; Canyonlands' other districts are not connected by invented roads. Check official conditions and schedules before visiting.
 - Sequoia and Kings Canyon have reciprocal links identifying their shared Generals Highway connection through national forest. Each map has three suggested trips. Sequoia focuses on the main foothills–Giant Forest–Lodgepole corridor; Mineral King is explicitly separate. Kings Canyon includes the seasonal road to Cedar Grove and Roads End, with no invented road across the Sierra.
 - Roads, unpaved access, and walking connections have distinct line styles. Black Rock and Indian Cove connect through the outside highway; Artist’s Drive runs in the correct one-way direction.
 - Category symbols on every marker, search, quick entrance/campground filters, collision-aware labels, area zoom shortcuts, and a place list. Busy markers spread apart with leader lines to their map positions so phone tap targets do not overlap.

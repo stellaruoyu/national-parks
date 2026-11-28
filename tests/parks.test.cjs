@@ -7,6 +7,7 @@ vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../parks.j
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../new-parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../sierra-parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../coast-parks.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../utah-parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../place-details.js'), 'utf8'), context);
 const parks = context.PARKS;
 const planning = require('../planning.js');
@@ -115,12 +116,12 @@ test('All area shortcuts stay on the connected map and all places link to a sour
   }
 });
 
-test('Eight parks are registered and navigation is generated from the same catalog',()=>{
-  assert.equal(Object.keys(parks).length,8);
-  for(const id of ['joshua-tree','death-valley','petrified-forest','yosemite','sequoia','kings-canyon','pinnacles','channel-islands'])assert.ok(parks[id]);
+test('Thirteen parks are registered and navigation is generated from the same catalog',()=>{
+  assert.equal(Object.keys(parks).length,13);
+  for(const id of ['joshua-tree','death-valley','petrified-forest','yosemite','sequoia','kings-canyon','pinnacles','channel-islands','zion','bryce-canyon','arches','canyonlands','capitol-reef'])assert.ok(parks[id]);
 });
 test('Every park provides a sourced nearby town in City, State order',()=>{
-  const expected={'joshua-tree':'Joshua Tree, California','death-valley':'Death Valley Junction, California','petrified-forest':'Holbrook, Arizona',yosemite:'El Portal, California',sequoia:'Three Rivers, California','kings-canyon':'Dunlap, California',pinnacles:'Soledad, California','channel-islands':'Ventura, California'};
+  const expected={'joshua-tree':'Joshua Tree, California','death-valley':'Death Valley Junction, California','petrified-forest':'Holbrook, Arizona',yosemite:'El Portal, California',sequoia:'Three Rivers, California','kings-canyon':'Dunlap, California',pinnacles:'Soledad, California','channel-islands':'Ventura, California',zion:'Springdale, Utah','bryce-canyon':'Bryce Canyon City, Utah',arches:'Moab, Utah',canyonlands:'Moab, Utah','capitol-reef':'Torrey, Utah'};
   for(const [id,park] of Object.entries(parks)){
     assert.equal(`${park.location.city}, ${park.location.state}`,expected[id]);
     assert.match(park.location.source,/^https:\/\/www\.nps\.gov\//);
@@ -189,6 +190,23 @@ test('Boat times reject an insufficient or overnight window and accept a long en
 });
 test('The Channel Islands campground link points to a real NPS page',()=>{
   assert.equal(parks['channel-islands'].sources.camping,'https://www.nps.gov/chis/planyourvisit/camping.htm');
+});
+test('Utah stops have optional advice and dated NPS facts',()=>{
+  for(const id of ['zion','bryce-canyon','arches','canyonlands','capitol-reef']) for(const p of parks[id].places){
+    assert.ok(p.more.recommended && p.more.skip && p.more.fact);
+    assert.match(p.more.source,/^https:\/\/www\.nps\.gov\//);
+    assert.equal(p.more.checked,'November 28, 2026');
+  }
+});
+test('Zion Big Bend shuttle is only reached on the down-canyon ride',()=>{
+  const p=parks.zion, out=planning.path(p,'grotto','bend');
+  assert.ok(out.edges.includes(p.edges.findIndex(e=>e[0]==='temple'&&e[1]==='bend')));
+  assert.equal(planning.path(p,'bend','grotto').shuttle,8);
+});
+test('Capitol Reef dirt spurs meet the paved scenic drive rather than connecting directly',()=>{
+  const p=parks['capitol-reef'], path=planning.path(p,'wash','gorge');
+  assert.equal(path.drive,28);
+  assert.ok(!p.edges.some(([a,b])=>[a,b].includes('wash')&&[a,b].includes('gorge')));
 });
 test('Sequoia: Congress Trail includes Sherman approach once; closed cave road is not routed',()=>{
   const park=parks.sequoia;

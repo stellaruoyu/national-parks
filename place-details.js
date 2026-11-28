@@ -159,7 +159,7 @@
   yo.places.find(p=>p.id==='tioga').note='Seasonal high-country approach. Listed open in the NPS page checked October 27; no overnight parking. Snow can change access at short notice.';
   yo.places.find(p=>p.id==='lowerFalls').note='NPS reports Yosemite Falls dry in the Oct 27 source check. The trail can still be visited, but flowing water is not guaranteed.';
   pf.condition='Oct 27 source check: park road hours are 8 am–5 pm, Arizona Mountain Standard Time. Leave before closing and check NPS for weather delays.';
-  for(const [id,park] of Object.entries(PARKS))if(!['pinnacles','channel-islands'].includes(id))park.checked='October 27, 2026';
+  for(const [id,park] of Object.entries(PARKS))if(['joshua-tree','death-valley','petrified-forest','yosemite','sequoia','kings-canyon'].includes(id))park.checked='October 27, 2026';
   function recommendation(p){
     if(p.cat==='entrance')return `Your route approaches along ${p.road}; this is an access choice rather than a sightseeing detour.`;
     if(p.cat==='campground')return `You want an overnight base in the ${p.road} area and have checked the required booking and current operations.`;
