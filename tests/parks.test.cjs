@@ -8,6 +8,7 @@ vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../new-par
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../sierra-parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../coast-parks.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../utah-parks.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../destination-guides.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, '../place-details.js'), 'utf8'), context);
 const parks = context.PARKS;
 const planning = require('../planning.js');
@@ -56,7 +57,7 @@ for (const [key, park] of Object.entries(parks)) {
       assert.ok(place.effort && place.road && place.desc);
       assert.ok(place.x > 0 && place.x < 1200 && place.y > 0 && place.y < 1100);
     }
-    for (const url of Object.values(park.sources)) assert.match(url, /^https:\/\/www\.nps\.gov\//);
+    for (const url of Object.values(park.sources)) assert.match(url, /^https:\/\//);
   });
 }
 
@@ -111,20 +112,20 @@ test('Closed campgrounds invalidate old saved trips without breaking the map',()
 test('All area shortcuts stay on the connected map and all places link to a source',()=>{
   for(const park of Object.values(parks)){
     assert.ok(park.regions.length>=4);
-    for(const p of park.places)assert.match(p.source,/^https:\/\/www\.nps\.gov\//);
+    for(const p of park.places)assert.match(p.source,/^https:\/\//);
     for(const p of park.places.filter(p=>p.status==='closed'))assert.ok(p.statusLabel&&p.statusSource);
   }
 });
 
 test('Thirteen parks are registered and navigation is generated from the same catalog',()=>{
-  assert.equal(Object.keys(parks).length,13);
-  for(const id of ['joshua-tree','death-valley','petrified-forest','yosemite','sequoia','kings-canyon','pinnacles','channel-islands','zion','bryce-canyon','arches','canyonlands','capitol-reef'])assert.ok(parks[id]);
+  assert.equal(Object.keys(parks).length,15);
+  for(const id of ['joshua-tree','death-valley','petrified-forest','yosemite','sequoia','kings-canyon','pinnacles','channel-islands','zion','bryce-canyon','arches','canyonlands','capitol-reef','monument-valley','scenic-byway-12'])assert.ok(parks[id]);
 });
 test('Every park provides a sourced nearby town in City, State order',()=>{
-  const expected={'joshua-tree':'Joshua Tree, California','death-valley':'Death Valley Junction, California','petrified-forest':'Holbrook, Arizona',yosemite:'El Portal, California',sequoia:'Three Rivers, California','kings-canyon':'Dunlap, California',pinnacles:'Soledad, California','channel-islands':'Ventura, California',zion:'Springdale, Utah','bryce-canyon':'Bryce Canyon City, Utah',arches:'Moab, Utah',canyonlands:'Moab, Utah','capitol-reef':'Torrey, Utah'};
+  const expected={'joshua-tree':'Joshua Tree, California','death-valley':'Death Valley Junction, California','petrified-forest':'Holbrook, Arizona',yosemite:'El Portal, California',sequoia:'Three Rivers, California','kings-canyon':'Dunlap, California',pinnacles:'Soledad, California','channel-islands':'Ventura, California',zion:'Springdale, Utah','bryce-canyon':'Bryce Canyon City, Utah',arches:'Moab, Utah',canyonlands:'Moab, Utah','capitol-reef':'Torrey, Utah','monument-valley':'Oljato-Monument Valley, Utah','scenic-byway-12':'Escalante, Utah'};
   for(const [id,park] of Object.entries(parks)){
     assert.equal(`${park.location.city}, ${park.location.state}`,expected[id]);
-    assert.match(park.location.source,/^https:\/\/www\.nps\.gov\//);
+    assert.match(park.location.source,/^https:\/\//);
   }
 });
 test('Petrified Forest shows no invented drive-in campgrounds and no driving shortcuts to hikes',()=>{
@@ -159,12 +160,12 @@ test('Yosemite Glacier Point uses its road approach, and known closed camps rema
   assert.ok(route.edges.some(i=>park.edges[i][0]==='chinquapin'));
   for(const id of ['craneCamp','tuolumneCamp','bridalCamp','lowerPines'])assert.equal(planning.estimate(park,['arch',id,'arch'],45).unavailable,true);
 });
-test('Rubric 3: every place in all six parks has advice and a linked fact',()=>{
+test('Rubric 3: every destination has advice and a linked fact',()=>{
   for(const park of Object.values(parks))for(const p of park.places){
     assert.ok(p.more.recommended.length>20,`missing recommendation: ${p.id}`);
     assert.ok(p.more.skip.length>20,`missing skip reason: ${p.id}`);
     assert.ok(p.more.fact.length>20,`missing fact: ${p.id}`);
-    assert.match(p.more.source,/^https:\/\/www\.nps\.gov\//);
+    assert.match(p.more.source,/^https:\/\/(www\.nps\.gov|www\.blm\.gov|www\.visitutah\.com|navajonationparks\.org)\//);
     assert.equal(p.more.checked,park.checked);
     if(['closed','uncertain'].includes(p.status))assert.match(p.more.skip,/closed|unconfirmed/);
   }
