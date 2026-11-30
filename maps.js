@@ -8,7 +8,7 @@
   const text=(id,value)=>$(id).textContent=value;
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const blocked=p=>['closed','uncertain'].includes(p.status);
-  $('park-navigation').innerHTML=Object.entries(PARKS).map(([id,p])=>`<a href="#${id}" data-park="${id}">${escape(p.name)}</a>`).join('');
+  $('park-navigation').innerHTML=Object.entries(PARKS).map(([id,p])=>`<a href="#${id}" data-park="${id}">${escape(p.name)}</a>`).join('')+'<a href="travel-guide.html">My trip guide</a>';
   const duration=m=>m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:`${m}m`;
   const el=(tag,attrs={},content)=>{const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);if(content!==undefined)n.textContent=content;return n;};
   const find=id=>park.places.find(p=>p.id===id);
