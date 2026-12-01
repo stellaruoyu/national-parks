@@ -33,7 +33,7 @@ Then open `http://127.0.0.1:8766/`. Direct park links use `national-park-maps.ht
 
 ## Rubric and checks
 
-`RUBRIC-3.md` is the active /20 visitor scorecard and required checks, including **R7: every map must be connected** and **R9: optional extra details**. `RUBRIC.md` preserves the earlier rubric. The three park-data files contain the places and explicit access networks; `place-details.js` supplies recommendations, sourced facts, and refreshed condition notes. Coordinates simplify the layout rather than reproduce survey geometry. Drive, shuttle, and visit times are editorial planning estimates, not live routing results. Known closed roads are drawn for context and excluded from route calculations; closed or uncertain destinations invalidate a selected plan.
+`RUBRIC-3.md` is the active /20 visitor scorecard and required checks, including **R7: every map must be connected**, **R9: optional extra details**, and **R10: a sourced picture for every stop or landmark**. R10 was added after earlier scores; existing maps and guides need to be reassessed against it. `RUBRIC.md` preserves the earlier rubric. The park-data files contain the places and explicit access networks; `place-details.js` supplies recommendations, sourced facts, and refreshed condition notes. Coordinates simplify the layout rather than reproduce survey geometry. Drive, shuttle, and visit times are editorial planning estimates, not live routing results. Known closed roads are drawn for context and excluded from route calculations; closed or uncertain destinations invalidate a selected plan.
 
 Run the data/connectivity checks with Node.js:
 
